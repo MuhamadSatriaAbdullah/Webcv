@@ -1,0 +1,530 @@
+body::-webkit-scrollbar{
+    display: none;
+}
+.page4-container1 {
+  width: 100%;
+  display: flex;
+  overflow: auto;
+  min-height: 100vh;
+  align-items: center;
+  flex-direction: column;
+}
+ 
+.page4-thq-page32-elm {
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  overflow: hidden;
+  align-items: flex-start;
+  flex-shrink: 0;
+  flex-direction: column;
+  background-color: rgba(31, 31, 31, 1);
+}
+ 
+.page4-thq-frame1-elm {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+ 
+.page4-thq-background-elm {
+  top: 0px;
+  left: 0px;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+  background-color: rgba(214, 202, 237, 1);
+}
+ 
+.page4-thq-frame-media-elm {
+  top: 0px;
+  left: -2px;
+  width: 1922px;
+  height: 1080px;
+  display: flex;
+  overflow: hidden;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+ 
+.page4-thq-rectangle12-elm1 {
+  top: 227px;
+  left: 158px;
+  width: 1606px;
+  height: 828px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-project-elm {
+  top: 265.84307861328125px;
+  left: 265px;
+  width: 1369.865478515625px;
+  height: 729.9924926757812px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+ 
+.page4-thq-options-elm {
+  top: 367.15692138671875px;
+  left: 278px;
+  width: 834.5114135742188px;
+  height: 362.8355712890625px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+ 
+.page4-thq-option1-elm {
+  top: 0px;
+  left: 0px;
+  width: 251.9430389404297px;
+  height: 362.8355712890625px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+ 
+.page4-thq-work-menu-elm1 {
+  top: -9.527411460876465px;
+  left: -5.563410758972168px;
+  width: 264px;
+  height: 380px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-logosmkfarmakomedikaplus11-elm1 {
+  top: -19px;
+  left: 85.83547973632812px;
+  width: 81px;
+  height: 80px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-text-elm10 {
+  top: 233.42156982421875px;
+  left: 1.5895459651947021px;
+  color: rgba(255, 255, 255, 1);
+  width: 249px;
+  height: auto;
+  position: absolute;
+  font-size: 28px;
+  font-style: Bold;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: 40px;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-text-elm11 {
+  top: 11.909263610839844px;
+  left: 29.406600952148438px;
+  color: rgba(255, 255, 255, 1);
+  width: 194px;
+  height: auto;
+  position: absolute;
+  font-size: 24px;
+  font-style: Bold;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-option2-elm {
+  top: 0px;
+  left: 292.47662353515625px;
+  width: 251.9430389404297px;
+  height: 362.8355712890625px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+ 
+.page4-thq-work-menu-elm2 {
+  top: -9.527411460876465px;
+  left: -5.563410758972168px;
+  width: 264px;
+  height: 380px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-logo-tep-shoup-elm {
+  top: -20px;
+  left: 86.63025665283203px;
+  width: 79px;
+  height: 79px;
+  position: absolute;
+  border-radius: 50px;
+}
+ 
+.page4-thq-text-elm12 {
+  top: 235.8034210205078px;
+  left: 1.5895459651947021px;
+  color: rgba(255, 255, 255, 1);
+  width: 249px;
+  height: auto;
+  position: absolute;
+  font-size: 28px;
+  font-style: Bold;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: 40px;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-text-elm13 {
+  top: 11.909263610839844px;
+  left: 29.406600952148438px;
+  color: rgba(255, 255, 255, 1);
+  width: 194px;
+  height: auto;
+  position: absolute;
+  font-size: 24px;
+  font-style: Bold;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-option3-elm {
+  top: 0px;
+  left: 582.5686645507812px;
+  width: 251.9430389404297px;
+  height: 362.8355712890625px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+ 
+.page4-thq-work-menu-elm3 {
+  top: -9.527411460876465px;
+  left: -5.563410758972168px;
+  width: 264px;
+  height: 380px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-logosmkfarmakomedikaplus11-elm2 {
+  top: -27px;
+  left: 85.83547973632812px;
+  width: 81px;
+  height: 80px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-text-elm14 {
+  top: 234.21551513671875px;
+  left: 1.5895459651947021px;
+  color: rgba(255, 255, 255, 1);
+  width: 249px;
+  height: auto;
+  position: absolute;
+  font-size: 28px;
+  font-style: Bold;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: 40px;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-text-elm15 {
+  top: 11.909263610839844px;
+  left: 29.406600952148438px;
+  color: rgba(255, 255, 255, 1);
+  width: 194px;
+  height: auto;
+  position: absolute;
+  font-size: 24px;
+  font-style: Bold;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-hotel-manager-elm {
+  top: 47.0189208984375px;
+  left: 440.275390625px;
+  width: 930px;
+  height: 460px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-farmako-company-profile-index1-elm {
+  top: 47.15692138671875px;
+  left: 0px;
+  width: 930px;
+  height: 460px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-tep-shoup-elm {
+  top: 0px;
+  left: 142.70703125px;
+  width: 1102px;
+  height: 572px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-text-elm16 {
+  top: 147px;
+  left: 809px;
+  color: rgba(37, 23, 58, 1);
+  height: auto;
+  position: absolute;
+  font-size: 48px;
+  font-style: Bold;
+  text-align: left;
+  font-family: Poppins;
+  font-weight: 700;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-menu-elm {
+  top: 35px;
+  left: 157px;
+  width: 1610px;
+  height: 70px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+ 
+.page4-thq-rectangle11-elm {
+  top: 0px;
+  left: 0px;
+  width: 1606px;
+  height: 70px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-rectangle12-elm2 {
+  top: 0px;
+  left: 1318px;
+  width: 288px;
+  height: 70px;
+  position: absolute;
+  border-radius: 25px;
+}
+ 
+.page4-thq-property1-default-elm {
+  gap: 10px;
+  top: 0px;
+  left: 20px;
+  height: 70px;
+  display: flex;
+  padding: 0 10px;
+  position: absolute;
+  align-items: center;
+  flex-shrink: 0;
+  justify-content: center;
+}
+ 
+.page4-thq-text-elm17 {
+  color: rgba(248, 120, 255, 1);
+  height: auto;
+  font-size: 32px;
+  box-shadow: none;
+  font-style: Regular;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 400;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-property1-variant2-elm {
+  gap: 10px;
+  top: 0px;
+  left: 150px;
+  height: 70px;
+  display: flex;
+  padding: 0 10px;
+  position: absolute;
+  align-items: center;
+  flex-shrink: 0;
+  justify-content: center;
+}
+ 
+.page4-thq-text-elm18 {
+  color: rgba(248, 120, 255, 1);
+  height: auto;
+  font-size: 32px;
+  box-shadow: none;
+  font-style: Regular;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 400;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-property1-about-elm {
+  gap: 10px;
+  top: 0px;
+  left: 340px;
+  height: 70px;
+  display: flex;
+  padding: 0 10px;
+  position: absolute;
+  align-items: center;
+  flex-shrink: 0;
+  justify-content: center;
+}
+ 
+.page4-thq-text-elm19 {
+  color: rgba(248, 120, 255, 1);
+  height: auto;
+  font-size: 32px;
+  box-shadow: none;
+  font-style: Regular;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 400;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-property1-variant4-elm {
+  gap: 10px;
+  top: 0px;
+  left: 470px;
+  height: 70px;
+  display: flex;
+  padding: 0 10px;
+  position: absolute;
+  align-items: center;
+  flex-shrink: 0;
+  justify-content: center;
+}
+ 
+.page4-thq-text-elm20 {
+  color: rgba(248, 120, 255, 1);
+  height: auto;
+  font-size: 32px;
+  box-shadow: none;
+  font-style: Regular;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 400;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-property1-variant5-elm {
+  gap: 10px;
+  top: 0px;
+  left: 570px;
+  width: 1040px;
+  height: 70px;
+  display: flex;
+  padding: 0 50px;
+  position: absolute;
+  align-items: center;
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+ 
+.page4-thq-text-elm21 {
+  color: rgba(248, 120, 255, 1);
+  height: auto;
+  font-size: 32px;
+  box-shadow: none;
+  font-style: Regular;
+  text-align: center;
+  font-family: Poppins;
+  font-weight: 400;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+ 
+.page4-thq-line1-elm {
+  top: 57px;
+  left: 347px;
+  width: 116px;
+  height: 10px;
+  position: absolute;
+  transform: translateY(-7px);
+}
+ 
+.page4-link {
+  display: contents;
+}
+ 
+.page4-container2 {
+  right: 50px;
+  border: 1px solid #ffffff5c;
+  bottom: 30px;
+  display: flex;
+  z-index: 22;
+  position: fixed;
+  box-shadow: 5px 5px 10px 0px rgba(31, 31, 31, 0.4);
+  min-height: auto;
+  align-items: center;
+  padding-top: 8px;
+  padding-left: 12px;
+  border-radius: 8px;
+  padding-right: 12px;
+  padding-bottom: 8px;
+  backdrop-filter: blur(6px);
+  background-color: rgba(41, 41, 41, 0.41);
+}
+ 
+.page4-icon1 {
+  width: 24px;
+  margin-right: 4px;
+}
+ 
+.page4-text {
+  color: white;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+}

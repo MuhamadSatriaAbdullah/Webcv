@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg width='156' height='154' viewBox='0 0 156 154' fill='none' xmlns='http://www.w3.org/2000/svg'>
+<g filter='url(#filter0_d_121_48)'>
+<g clip-path='url(#clip0_121_48)'>
+<path d='M6.38704 51.1915C6.38704 51.1915 2.83622 48.6372 7.0972 45.2265L17.0247 36.3675C17.0247 36.3675 19.8654 33.385 22.8688 35.9836L114.48 105.202V138.393C114.48 138.393 114.436 143.605 107.733 143.03L6.38704 51.1915Z' fill='#2489CA'/>
+<path d='M30 72.5859L6.38699 94.0099C6.38699 94.0099 3.9606 95.8112 6.38699 99.03L17.3502 108.982C17.3502 108.982 19.9541 111.772 23.8008 108.598L48.8341 89.6542L30 72.5859Z' fill='#1070B3'/>
+<path d='M71.4557 72.7633L114.761 39.7636L114.48 6.74912C114.48 6.74912 112.63 -0.456184 106.461 3.29412L48.834 55.6359L71.4557 72.7633Z' fill='#0877B9'/>
+<path d='M107.733 143.074C110.248 145.643 113.296 144.802 113.296 144.802L147.044 128.206C151.364 125.268 150.757 121.621 150.757 121.621V22.5182C150.757 18.1626 146.289 16.6565 146.289 16.6565L117.039 2.58552C110.648 -1.35672 106.461 3.29424 106.461 3.29424C106.461 3.29424 111.846 -0.574179 114.48 6.74924V137.788C114.48 138.689 114.288 139.575 113.903 140.372C113.134 141.923 111.462 143.369 107.452 142.764L107.733 143.074Z' fill='#3C99D4'/>
+</g>
+</g>
+<defs>
+<filter id='filter0_d_121_48' x='-0.899902' y='-0.356934' width='157' height='155' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'>
+<feFlood flood-opacity='0' result='BackgroundImageFix'/>
+<feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/>
+<feOffset dy='4'/>
+<feGaussianBlur stdDeviation='2.5'/>
+<feComposite in2='hardAlpha' operator='out'/>
+<feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0'/>
+<feBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_121_48'/>
+<feBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_121_48' result='shape'/>
+</filter>
+<clipPath id='clip0_121_48'>
+<rect width='147' height='145' fill='white' transform='translate(4.1001 0.643066)'/>
+</clipPath>
+</defs>
+</svg>

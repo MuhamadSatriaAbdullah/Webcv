@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg width='1920' height='1080' viewBox='0 0 1920 1080' fill='none' xmlns='http://www.w3.org/2000/svg'>
+<g filter='url(#filter0_f_204_510)'>
+<path d='M-81 -68H2001V1148H-81V-68Z' fill='#D6CAEE'/>
+<path d='M326 457C326 980.014 749.986 1404 1273 1404C1796.01 1404 2220 980.014 2220 457C2220 -66.0137 1796.01 -490 1273 -490C749.986 -490 326 -66.0137 326 457Z' fill='url(#paint0_linear_204_510)'/>
+</g>
+<defs>
+<filter id='filter0_f_204_510' x='-181' y='-590' width='2501' height='2094' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'>
+<feFlood flood-opacity='0' result='BackgroundImageFix'/>
+<feBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/>
+<feGaussianBlur stdDeviation='50' result='effect1_foregroundBlur_204_510'/>
+</filter>
+<linearGradient id='paint0_linear_204_510' x1='1993.32' y1='761.753' x2='326' y2='761.753' gradientUnits='userSpaceOnUse'>
+<stop stop-color='#9777E3'/>
+<stop offset='1' stop-color='#D6CAEE'/>
+</linearGradient>
+</defs>
+</svg>
