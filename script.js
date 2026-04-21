@@ -1,37 +1,66 @@
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
+document.addEventListener("DOMContentLoaded", () => {
+  let sections = document.querySelectorAll('section');
+  let navLinks = document.querySelectorAll('header nav a');
+  const indicator = document.querySelector('.indicator');
 
-window.addEventListener("scroll", () => {
-  let current = "";
+  function moveIndicator(element) {
+    if (!indicator) return;
 
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
+    const rect = element.getBoundingClientRect();
+    const parentRect = element.parentElement.getBoundingClientRect();
 
-    if (pageYOffset >= sectionTop - 200) {
-      current = section.getAttribute("id");
-    }
+    indicator.style.width = rect.width + "px";
+    indicator.style.left = (rect.left - parentRect.left) + "px";
+  }
+
+  window.addEventListener('load', () => {
+    const activeLink = document.querySelector('nav a.active');
+    if (activeLink) moveIndicator(activeLink);
   });
 
-  navLinks.forEach((link) => {
-    link.classList.remove("active");
-
-    if (link.getAttribute("href") === "#" + current) {
-      link.classList.add("active");
-    }
-  });
-});
-
-<script>
-  const images = document.querySelectorAll('.page3-thq-project-elm img');
-
-  images.forEach(img => {
-    img.addEventListener('click', () => {
-      images.forEach(i => i.classList.remove('active'));
-      img.classList.add('active');
+  navLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      moveIndicator(link);
     });
   });
 
-  // default aktif (misalnya gambar ke-2)
-  images[1].classList.add('active');
-</script>
+  window.addEventListener('scroll', () => {
+    let top = window.scrollY;
+    let trigger = top + window.innerHeight / 2;
+
+    let foundActive = false;
+
+    sections.forEach(sec => {
+      let start = sec.offsetTop;
+      let end = start + sec.offsetHeight;
+      let id = sec.getAttribute('id');
+
+      if (id === "contact" && trigger >= start && trigger < end) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        if (indicator) indicator.style.opacity = "0";
+        foundActive = true;
+        return;
+      }
+
+      if (trigger >= start && trigger < end) {
+        navLinks.forEach(link => link.classList.remove('active'));
+
+        let activeLink = document.querySelector(
+          'header nav a[href*="' + id + '"]'
+        );
+
+        if (activeLink) {
+          activeLink.classList.add('active');
+          moveIndicator(activeLink);
+          if (indicator) indicator.style.opacity = "1";
+        }
+
+        foundActive = true;
+      }
+    });
+
+    if (!foundActive && indicator) {
+      indicator.style.opacity = "0";
+    }
+  });
+});

@@ -1,0 +1,16 @@
+td input{
+    width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+}
+td iframe{
+    width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+td textarea{
+    width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+}
