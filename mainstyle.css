@@ -1,0 +1,127 @@
+body::-webkit-scrollbar{
+display: none;
+}
+*{
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family:'poppins';
+    font-weight: 400;
+}
+.main{
+    width: 100%;
+    margin-top: 3%;
+    padding-left: 3%;
+    padding-right: 3%;
+    display: flex;
+    overflow: hidden;
+}
+
+.home{
+    margin: 2% 5%;
+    padding: 0;
+    margin: 0;
+    font-weight: 100;
+    width: 100%;
+    min-width: 0;
+}
+.home h2{
+    font-size: 28px;
+}
+.home form{
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+}
+.input {
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    gap: 50px;
+}
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.field.full {
+    width: 100%;
+}
+
+.field input {
+    height: 30px;
+    width: 100%;
+    border: 1.5px solid rgba(128,128,128,0.4);
+    border-radius: 5px;
+}
+.field.full textarea {
+    height: 120px;
+    width: 100%;
+    border: 1.5px solid rgba(128,128,128,0.4);
+    border-radius: 5px;
+    padding: 1%;
+    align-items: start;
+    justify-content: start;
+    display: block;
+    font-family: 'poppins';
+}
+span{
+    font-weight: 400;
+    margin-bottom: 2%;
+}
+select{
+    margin-top: 1%;
+    margin-bottom: 1%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    border: 1.5px solid rgba(128,128,128,0.4);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.show{
+}
+img.show{
+    margin-top: 5%;
+    max-height: 800px;
+    max-width: 800px;
+    height: auto;
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+}
+
+.user{
+    margin: 2% 5%;
+    padding: 0;
+    margin: 0;
+    font-weight: 100;
+    width: 100%;
+    min-width: 0;
+}
+.user h2{
+    display: flex;
+    justify-content: center;
+    font-size: 28px;
+}
+.btn-submit{
+    width: 100%;
+    min-height: 40px;
+}

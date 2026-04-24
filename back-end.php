@@ -1,249 +1,335 @@
-<?php
-include "web-system.php";
-// kode untuk menghapus
-// jika(if) dalam url/title(isset) mengambil/memiliki($_GET) nilai hapus yang memiliki nilai id (['hapus])
-if(isset($_GET['hapus'])){
-    mysqli_query($con,"delete from tb_kantor where kd_kamar='$_GET[id]'");
-    echo "<script>alert('Data terhapus')</script>"; 
-    echo "<script>document.location.href='?kamar'</script>";
-}
-//Kode untuk menyimpan
-if(isset($_POST['simpan'])){
-    //untuk upload gambar
-    $allowedimg = ['photo/jpeg','photo/jpg','photo/png'];
-
-    if(!in_array($_FILES['photo']['type'], $allowedimg)){
-        echo "Invalid image type";
-    }
-    $allowedcv = ['CV/pdf','CV/png','CV/jpg','CV/jpeg'];
-
-    if(!in_array($_FILES['home_cv']['type'], $allowedcv)){
-        echo "Invalid image type";
-    }
-    $lokasi_file1 = $_FILES['photo']['tmp_name'];
-    $tipe_file1 = $_FILES['photo']['type'];
-    $nama_file1 = $_FILES['photo']['name'];
-    $nama_file1 = time() . "_photo_" . $nama_file1;
-    $direktori1 = "photo/$nama_file1";
-    move_uploaded_file($lokasi_file1,$direktori1);
-    $lokasi_file2 = $_FILES['home_cv']['tmp_name'];
-    $tipe_file2 = $_FILES['home_cv']['type'];
-    $nama_file2 = $_FILES['home_cv']['name'];
-    $nama_file2 = time() . "_cv_" . $nama_file2;
-    $direktori2 = "CV/$nama_file2";
-    move_uploaded_file($lokasi_file2,$direktori2);
-    if(move_uploaded_file($tmp1, $path1)){
-    // success
-} else {
-    echo "Upload photo failed";
-}
-    //untuk simpan
-    mysqli_query($con, "insert into home values('', '$_POST[home_name]', '$_POST[name_description]', '$_POST[home_wa]', '$nama_file2','$nama_file1', 'active')");
-    echo "<script>alert('Data tersimpan')</script>"; 
-    echo "<script>document.location.href='?kamar'</script>";
-}
-//kode untuk edit
-if(isset($_GET['edit'])){
-    $ed=mysqli_query($con, "select * from home where id_home='$_GET[id]'");
-    $edit=mysqli_fetch_array($ed);
-}
-//kode untuk update
-if (isset($_POST['update'])){
-    //untuk upload gambar
-    $allowedimg = ['photo/jpeg','photo/jpg','photo/png'];
-
-    if(!in_array($_FILES['photo']['type'], $allowedimg)){
-        echo "Invalid image type";
-    }
-    $allowedcv = ['CV/pdf','CV/png','CV/jpg','CV/jpeg'];
-
-    if(!in_array($_FILES['home_cv']['type'], $allowedcv)){
-        echo "Invalid image type";
-    }
-    $lokasi_file1 = $_FILES['photo']['tmp_name'];
-    $tipe_file1 = $_FILES['photo']['type'];
-    $nama_file1 = $_FILES['photo']['name'];
-    $nama_file1 = time() . "_photo_" . $nama_file1;
-    $direktori1 = "photo/$nama_file1";
-    move_uploaded_file($lokasi_file1,$direktori1);
-    $lokasi_file2 = $_FILES['home_cv']['tmp_name'];
-    $tipe_file2 = $_FILES['home_cv']['type'];
-    $nama_file2 = $_FILES['home_cv']['name'];
-    $nama_file2 = time() . "_cv_" . $nama_file2;
-    $direktori2 = "CV/$nama_file2";
-    move_uploaded_file($lokasi_file2,$direktori2);
-    if(move_uploaded_file($tmp1, $path1)){
-    // success
-    } else {
-    echo "Upload photo failed";
-    }
-    mysqli_query($con, "update home set home_name='$_POST[home_name]', name_description='$_POST[name_description]', home_wa='$_POST[home_wa]', home_cv='$nama_file1', home_photo='$nama_file2', status='active' where id_home='$_GET[id]'");
-    echo "<script>alert('Data diubah')</script>"; 
-    echo "<script>document.location.href='?kamar'</script>";
-}
-?>
-<html>
-    <head>
-        <title>Data Web</title>
-        <link rel="stylesheet" href="backstyle.css">
-    </head>
-    <body>
-
-    <form method="post" enctype="multipart/form-data">
-            
-        <h1 align="center">Set Id</h1>
-        <h1 align="center"><select name="" id="">
-            <?php 
-                $sql=mysqli_query($con, "select id_home from home");
-                $active = mysqli_query($con, "select id_home from home where status='active'");
-                $active_data = mysqli_fetch_array($active);
-                $active_id = $active_data['id_home'];
-                foreach($sql as $row){
-            ?>
-            <option value="<?php echo $row['id_home']; ?>"
-                <?php if($row['id_home'] == $active_id) echo "selected"; ?>>
-                <?php echo $row['id_home']; ?>
-            </option><?php }?>
-        </select></h1>
-        <?php 
-        $sql=mysqli_query($con, "select * from home where status='active'");
-        $no=0;
-        $data=mysqli_fetch_array($sql); ?>
-        <a href="?edit&id=<?php echo $data['id_home']?> class=">Update</a><a href="">New</a>
-        <h2>Form Home</h2>
-        <table border="1" cellspacing="0" width="100%">
-            <tr>
-                <td align="center">type</td>
-                <td align="center">current</td>
-                <td align="center">input</td>
-                <td align="center">view</td>
-            </tr>
-            <tr>
-                <td>Nama</td>
-                <td><?php echo @$edit['home_name'] ?></td>
-                <td colspan="2"><input width="100%" type="text" name="home_name" value="" placeholder="Masukkan nama" require></td>
-            </tr>
-            <tr>
-                <td>Deskripsi Nama</td>
-                <td><?php echo @$edit['name_description'];?></td>
-                <td colspan="2"><textarea name="name_description" required></textarea></td>
-            </tr>
-            <tr>    
-                <td>No Whatsapp</td>
-                <td><?php echo @$edit['home_wa']?></td>
-                <td colspan="2"><input type="number" name="home_wa" value="" placeholder="Masukkan nomor WA" require></td>
-            </tr>
-            <tr>
-                <td>CV</td>
-                <td>
-                    <img src="CV/<?php echo @$edit['home_cv'] ?>" style="position:static; max-width:200px; max-height:auto; border: solid 1px black; object-fit:cover" alt="no cv founded">
-                </td>
-                <td>
-                   <input type="file" name="home_cv" onchange="previewFile(event, 'cvInput')"> 
-                </td>
-                <td><iframe id="cvInput" width="100%" height="auto" style="" alt="no img inputed yet"></iframe></td>
-            </tr>
-            <tr>
-                <td>
-                    Foto
-                </td>
-                <td>
-                    <img src="photo/<?php echo @$edit['home_photo'] ?>" style="position:static; max-width:200px; max-height:auto; border: solid 1px black; object-fit:cover" alt="no photo founded">
-                </td>
-                <td>
-                    <input type="file" name="photo" onchange="previewFile(event, 'imgInput')">
-                </td>
-                <td><img id="imgInput" style="position:static; max-width:200px; max-height:auto; border: solid 1px black; object-fit:cover" alt="no img inputed yet"></td>
-            <tr>
-                <td colspan="4" align="center">
-                <?php
-                if(isset($_GET['edit'])){ ?> 
-                <input type="submit" name="update" value="update">
-                <?php }else{ ?>
-                <input type="submit" name="simpan" value="simpan">
-                <?php } ?>
-                </td>
-            </tr>
-        </table></form>
-
-        <h2>Form Education</h2>
-        <table border="1" cellspacing="0" width="100%">
-            <tr>
-                <td colspan="3" align="center">Education</td>
-            </tr>
-            <tr>
-                <td>Nama</td>
-                <td><input width="100%" type="text" name="home_name" value="<?php echo @$edit['home_name']?>" placeholder="Masukkan nama" require></td>  
-            </tr>
-            <tr>
-                <td>Deskripsi Nama</td>
-                <td><textarea value="<?php echo @$edit['home_description']?>" name="home_description" require></textarea></td>
-            </tr>
-            <tr>
-                <td>No Whatsapp</td>
-                <td><input type="number" name="home_wa" value="<?php echo @$edit['home_wa']?>" placeholder="Masukkan nomor WA" require></td>
-            </tr>
-            <tr>
-                <td>CV</td>
-                <td><input type="file" name="home_cv" require></td>
-            </tr>
-            <tr>
-                <td>Foto</td>
-                <td><input type="file" name="photo"></td>
-            <tr>
-                <td colspan="3" align="center">
-                <?php
-                if(isset($_GET['edit'])){ ?> 
-                <input type="submit" name="update" value="update">
-                <?php }else{ ?>
-                <input type="submit" name="simpan" value="simpan">
-                <?php } ?>
-                </td>
-            </tr>
-        </table>
-
-    </form>
-
-        <form method="post">
-            <h1>Data Kamar</h1>
-            <p align="right">
-                <input type="text" name="tcari" placeholder="Ketik yang ingin dicari"> <input type="submit" name="cari" value="cari">
-            </p>
-            <table border="1" width="100%">
-                <tr bgcolor="dark-green">
-                    <td>No</td>
-                    <td>Nama Kamar</td>
-                    <td>Lantai</td>
-                    <td>Tarif</td>
-                    <td>Fasilitas</td>
-                    <td>Kategori</td>
-                    <td>Foto</td>
-                    <td>Action</td>
-                </tr>
-                <?php
-                if (isset($_POST['cari'])){
-                    $sql=mysqli_query($con, "select * from tb_kantor where nama_kamar like '%$_POST[tcari]%'");
-                }else{
-                    $sql=mysqli_query($con, "select * from tb_kantor");
-                    }
-                $no=0;
-                while ($data=mysqli_fetch_array($sql)){
-                    $no++;
-                ?>
-                <tr>
-                    <td><?php echo $no ?></td>
-                    <td><?php echo $data['nama_kamar']?></td>
-                    <td><?php echo $data['lantai']?></td>
-                    <td><?php echo $data['tarif']?></td>
-                    <td><?php echo $data['fasilitas']?></td>
-                    <td><?php echo $data['kategori']?></td>
-                    <td><img src="foto_kamar/<?php echo $data['foto']?>" height="150px" width="100%" alt=""></td>
-                    <td><a href="?kamar&hapus&id=<?php echo $data['kd_kamar']?>">Hapus</a> | <a href="?edit&id=<?php echo $data['kd_kamar']?>">Edit</a></td>
-                </tr>
-                <?php } 
-                ?>
-            </table>
-        </form>
+    <?php
+        session_start();
+        $user = $_SESSION['id_user'];
+        $name = $_SESSION['user'] ?? "error no id_user founded";
+        include 'web-system.php';
+        if($user){
+            $check = mysqli_query($con, "SELECT * FROM user WHERE id_user='$user'");
+            if(mysqli_num_rows($check) == 0){
+                session_destroy();
+                header("Location: back-end.php");
+                exit;
+            }
+        }
+        $menucontent = $_GET['menu'] ?? '';
+        $maincontent = $_GET['main'] ?? '';
+    ?>
+    <html>
+        <head>
+            <title>Data Web</title>
+            <link rel="stylesheet" href="backstyle.css">
+        </head>
+        <body>
+            <?php if(!isset($_SESSION['login'])){ ?>
+            <div class="login <?php echo isset($_SESSION['login']) ? 'hide' : ''; ?>">
+                <form action="login_process.php" method="post">
+                    <h1>Login</h1>
+                    <b>Username</b>
+                    <input type="text" name="username" required>
+                    <b>Password</b>
+                    <input type="password" name="password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        <?php
+        } elseif(isset($_SESSION['Admin'])){ ?> 
+            <div class="container">
+                <div class="sidebar">
+                    <h1 class="logo">Website CV</h1>
+                    <div class="menu">
+                    <span class="profile">
+                        <img src="profile/profile.png" alt="" class="profile-icon">
+                        <h4><?php echo $_SESSION['user']; ?></h4>
+                        <h5><?php echo $_SESSION['status']; ?></h5>
+                    </span>
+                    <ul>
+                        <li class="website">
+                            <a href="<?php 
+                                echo ($menucontent == 'website') 
+                                    ? '?main=' . $maincontent        
+                                    : '?menu=website&main=' . $maincontent; 
+                                ?>" class="<?php if($menucontent == 'website') echo 'active' ?? ''; ?>">Website</a>
+                                <div class="website-menu <?php if($menucontent == 'website') echo 'active' ?? ''; ?>">
+                                    <ul>
+                                        <li><a href="?menu=website&main=home" style="background: <?php if($maincontent == 'home') echo '#060a0e;' ?? ''; ?>">Home</a></li>
+                                        <li><a href="?menu=website&main=education" style="background: <?php if($maincontent == 'education') echo '#060a0e;' ?? ''; ?>">Education</a></li>
+                                        <li><a href="?menu=website&main=experience" style="background: <?php if($maincontent == 'experience') echo '#060a0e;' ?? ''; ?>">Experience</a></li>
+                                        <li><a href="?menu=website&main=project" style="background: <?php if($maincontent == 'project') echo '#060a0e;' ?? ''; ?>">Project</a></li>
+                                        <li><a href="?menu=website&main=skill" style="background: <?php if($maincontent == 'skill') echo '#060a0e;' ?? ''; ?>">Skill</a></li>
+                                        <li><a href="?menu=website&main=tool" style="background: <?php if($maincontent == 'tool') echo '#060a0e;' ?? ''; ?>">Tool</a></li>
+                                        <li><a href="?menu=website&main=contact" style="background: <?php if($maincontent == 'contact') echo '#060a0e;' ?? ''; ?>">Contact</a></li>
+                                        <li><a href="?menu=website&main=navbar" style="background: <?php if($maincontent == 'navbar') echo '#060a0e;' ?? ''; ?>">Navbar</a></li>
+                                    </ul>
+                                </div>      
+                            </li>
+                            <li class="user">
+                                <a href="<?php 
+                                    echo ($menucontent == 'user') 
+                                        ? '?main=' . $maincontent 
+                                        : '?menu=user&main=' . $maincontent; 
+                                    ?>"class="<?php if($menucontent == 'user') echo 'active' ?? ''; ?>">user</a>
+                                <div class="user-menu <?php if($menucontent == 'user') echo 'active' ?? ''; ?>">
+                                    <ul>
+                                        <li><a href="?menu=user&main=profile" style="background: <?php if($maincontent == 'profile') echo '#060a0e;' ?? ''; ?>">Profile</a></li>
+                                        <li><a href="?menu=user&main=userpage" style="background: <?php if($maincontent == 'userpage') echo '#060a0e;' ?? ''; ?>">Manage User</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+                <div class="main-content">
+                    <div class="top-bar">
+                        <div class="dashboard">
+                        <!-- <h1>Dashboard </h1> <h1><?php echo $_SESSION['user']; ?></h1> -->
+                        <a class="btn-id" href="cv_user.php">---></a>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="route">
+                            <span class="route-text">
+                                <?php 
+                                switch ($menucontent){
+                                case 'website':
+                                    echo 'Website ';
+                                    break;
+                                case 'user':
+                                    echo 'User ';
+                                    break;
+                                default:
+                                    echo '<span style="opacity:0;">/</span>';
+                                }
+                                switch($maincontent){
+                                case 'home' :
+                                    echo '/ Home';
+                                    break;
+                                case 'education' :
+                                    echo '/ Education';
+                                    break;
+                                case 'experience' :
+                                    echo '/ Experience';
+                                    break;
+                                case 'project' :
+                                    echo '/ Project';
+                                    break;
+                                case 'skill' :
+                                    echo '/ Skill';
+                                    break;
+                                case 'tool' :
+                                    echo '/ Tool';
+                                    break;
+                                case 'email' :
+                                    echo '/ email';
+                                    break;
+                                case 'contact' :
+                                    echo '/ Contact';
+                                    break;
+                                case 'navbar' :
+                                    echo '/ Navbar';
+                                    break;
+                                case 'profile' :
+                                    echo '/ Profile';
+                                    break;
+                                case 'user' :
+                                    echo '/ Manage user';
+                                    break;
+                                default :
+                                    echo "";
+                            }
+                            ?>
+                            </span>
+                        </div>
+                        <div class="container-main">
+                            <?php
+                            $maincontent = $_GET['main'] ?? /* default page */ 'home.php' ;
+                            switch($maincontent){
+                                case 'home' :
+                                    include 'home.php';
+                                    break;
+                                case 'education' :
+                                    include 'education.php';
+                                    break;
+                                case 'experience' :
+                                    include 'experience.php';
+                                    break;
+                                case 'project' :
+                                    include 'project.php';
+                                    break;
+                                case 'skill' :
+                                    include 'skill.php';
+                                    break;
+                                case 'tool' :
+                                    include 'tool.php';
+                                    break;
+                                case 'contact' :
+                                    include 'contact.php';
+                                    break;
+                                case 'email' :
+                                    include 'email.php';
+                                    break;
+                                case 'navbar' :
+                                    include 'navbar.php';
+                                    break;
+                                case 'profile' :
+                                    include 'profile.php';
+                                    break;
+                                case 'userpage' :
+                                    include 'userpage.php';
+                                    break;
+                                default :
+                                    include 'profile.php';
+                            }
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        <?php } else { ?>
+        <div class="container">
+                <div class="sidebar">
+                    <h1 class="logo">Website CV</h1>
+                    <div class="menu">
+                    <span class="profile">
+                        <img src="profile/profile.png" alt="" class="profile-icon">
+                        <h4><?php echo $_SESSION['user']; ?></h4>
+                        <h5><?php echo $_SESSION['status']; ?></h5>
+                    </span>
+                    <ul>
+                        <li class="website">
+                            <a href="<?php 
+                                echo ($menucontent == 'website') 
+                                    ? '?main=' . $maincontent        
+                                    : '?menu=website&main=' . $maincontent; 
+                                ?>" class="<?php if($menucontent == 'website') echo 'active' ?? ''; ?>">Website</a>
+                                <div class="website-menu <?php if($menucontent == 'website') echo 'active' ?? ''; ?>">
+                                    <ul>
+                                        <li><a href="?menu=website&main=home" style="background: <?php if($maincontent == 'home') echo '#060a0e;' ?? ''; ?>">Home</a></li>
+                                        <li><a href="?menu=website&main=education" style="background: <?php if($maincontent == 'education') echo '#060a0e;' ?? ''; ?>">Education</a></li>
+                                        <li><a href="?menu=website&main=experience" style="background: <?php if($maincontent == 'experience') echo '#060a0e;' ?? ''; ?>">Experience</a></li>
+                                        <li><a href="?menu=website&main=project" style="background: <?php if($maincontent == 'project') echo '#060a0e;' ?? ''; ?>">Project</a></li>
+                                        <li><a href="?menu=website&main=skill" style="background: <?php if($maincontent == 'skill') echo '#060a0e;' ?? ''; ?>">Skill</a></li>
+                                        <li><a href="?menu=website&main=tool" style="background: <?php if($maincontent == 'tool') echo '#060a0e;' ?? ''; ?>">Tool</a></li>
+                                        <li><a href="?menu=website&main=contact" style="background: <?php if($maincontent == 'contact') echo '#060a0e;' ?? ''; ?>">Contact</a></li>
+                                        <li><a href="?menu=website&main=navbar" style="background: <?php if($maincontent == 'navbar') echo '#060a0e;' ?? ''; ?>">Navbar</a></li>
+                                        <li><a href="?menu=website&main=profile" style="background: <?php if($maincontent == 'profile') echo '#060a0e;' ?? ''; ?>">Profile</a></li>
+                                    </ul>
+                                </div>      
+                            </li>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+                <div class="main-content">
+                    <div class="top-bar">
+                        <div class="dashboard">
+                        <!-- <h1>Dashboard </h1> <h1><?php echo $_SESSION['user']; ?></h1> -->
+                        <a class="btn-id" href="cv_user.php">---></a>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="route">
+                            <span class="route-text">
+                                <?php 
+                                switch ($menucontent){
+                                case 'website':
+                                    echo 'Website ';
+                                    break;
+                                case 'user':
+                                    echo 'User ';
+                                    break;
+                                default:
+                                    echo '<span style="opacity:0;">/</span>';
+                                }
+                                switch($maincontent){
+                                case 'home' :
+                                    echo '/ Home';
+                                    break;
+                                case 'education' :
+                                    echo '/ Education';
+                                    break;
+                                case 'experience' :
+                                    echo '/ Experience';
+                                    break;
+                                case 'project' :
+                                    echo '/ Project';
+                                    break;
+                                case 'skill' :
+                                    echo '/ Skill';
+                                    break;
+                                case 'tool' :
+                                    echo '/ Tool';
+                                    break;
+                                case 'email' :
+                                    echo '/ email';
+                                    break;
+                                case 'contact' :
+                                    echo '/ Contact';
+                                    break;
+                                case 'navbar' :
+                                    echo '/ Navbar';
+                                    break;
+                                case 'profile' :
+                                    echo '/ Profile';
+                                    break;
+                                case 'user' :
+                                    echo '/ Manage user';
+                                    break;
+                                default :
+                                    echo "";
+                            }
+                            ?>
+                            </span>
+                        </div>
+                        <div class="container-main">
+                            <?php
+                            $maincontent = $_GET['main'] ?? /* default page */ 'home.php' ;
+                            switch($maincontent){
+                                case 'home' :
+                                    include 'home.php';
+                                    break;
+                                case 'education' :
+                                    include 'education.php';
+                                    break;
+                                case 'experience' :
+                                    include 'experience.php';
+                                    break;
+                                case 'project' :
+                                    include 'project.php';
+                                    break;
+                                case 'skill' :
+                                    include 'skill.php';
+                                    break;
+                                case 'tool' :
+                                    include 'tool.php';
+                                    break;
+                                case 'contact' :
+                                    include 'contact.php';
+                                    break;
+                                case 'email' :
+                                    include 'email.php';
+                                    break;
+                                case 'navbar' :
+                                    include 'navbar.php';
+                                    break;
+                                case 'profile' :
+                                    include 'profile.php';
+                                    break;
+                                case 'userpage' :
+                                    include 'userpage.php';
+                                    break;
+                                default :
+                                    include 'profile.php';
+                            }
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        <style> /* USER */</style>
+        <?php } ?>
         <script src="jsscriptback.js"></script>
-    </body>
-</html>
+        </body>
+    </html>

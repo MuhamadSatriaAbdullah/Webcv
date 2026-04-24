@@ -81,3 +81,21 @@ window.addEventListener('scroll', () => {
     indicator.style.opacity = "0";
   }
 });
+
+// function toggleMenu(e, el) {
+//     e.preventDefault();
+
+//     const parent = el.parentElement;
+//     const submenu = parent.querySelector('div');
+
+//     document.querySelectorAll('.menu div').forEach(m => {
+//         if (m !== submenu) m.classList.remove('active');
+//     });
+
+//     document.querySelectorAll('.menu > ul > li > a').forEach(a => {
+//         if (a !== el) a.classList.remove('active');
+//     });
+
+//     submenu.classList.toggle('active');
+//     el.classList.toggle('active');
+// }
